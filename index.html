@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LTbOOz3EbTPq0ccZzhrttdZw5XkrZQnHTqEgX+BRIFg='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<meta name="theme-color" content="#152f50">
+<title>NQ 研究手記</title>
+<meta name="description" content="從逐筆成交到價格路徑，記低我點樣研究納斯達克 100 指數期貨、推翻舊假設，同埋仲有咩未驗證。">
+<meta property="og:title" content="NQ 研究手記">
+<meta property="og:description" content="方向睇啱，點解都會被掃走？由一個問題出發，重溫研究路上嘅證據同修訂。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231b4791'/%3E%3Cpath fill='none' stroke='white' stroke-width='3.5' d='m6 27 10-15 8 16 10-15'/%3E%3Ccircle cx='33' cy='13' r='4' fill='%2385f0d5'/%3E%3C/svg%3E">
+<style>:root{--ink:#142c47;--dim:#54697f;--blue:#2053aa;--edge:#d9e2eb;--fog:#f4f7fa;--mint:#86ecd0;--mono:ui-monospace,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:white;font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.38}a{color:inherit;text-decoration:none}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{padding:0;border:0;background:none}button,a,select{touch-action:manipulation}button,a{transition:color .16s,background .16s,box-shadow .16s}strong,b,h1,h2,h3{font-weight:700}
+svg{display:block}.i{width:1.17em;height:1.17em;flex:none;vertical-align:middle}span[data-ico]{display:inline-flex;align-items:center}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ed9956;outline-offset:3px}#paper:focus,#reading:focus{outline:none}
+::selection{background:#bcf0e3;color:#172b49}.skip{position:fixed;top:-80px;left:12px;padding:8px 20px;background:white;z-index:60}.skip:focus{top:8px}
+.wrap{width:min(1176px,92%);margin:auto}.site{border-bottom:1px solid #e4eaf1;background:#fff}
+.top,.brand,.site nav,.guideBtn,.actions,.start,.jump,.charttop,.switch,.listhead,.listhead>div,.search,.cat,.cat span,.selectors,.meta,.readerTop,.readerTop button,.footNav,.actionLink,.label,.bar,.capture,.friend{display:flex;align-items:center}
+.top{height:80px;gap:32px}.brand{gap:12px;margin-right:auto;white-space:nowrap}.brand svg{width:40px;height:40px}.brand strong{font-size:24px;letter-spacing:.01em;line-height:1.15}.brand strong span{font-size:20px;letter-spacing:.04em}.badge{font-size:12px;background:#fff0d9;color:#7c4a10;border-radius:5px;padding:2px 8px;font-weight:700}
+.site nav{gap:30px;align-self:stretch}.site nav a{font-size:15px;display:grid;place-items:center;position:relative;color:var(--dim);font-weight:600;height:100%}.site nav a:hover,.site nav a.active{color:var(--blue)}.site nav a.active:after{content:"";height:3px;background:#2963bf;bottom:-1px;left:0;right:0;position:absolute;border-radius:3px 3px 0 0}
+.guideBtn{border:1px solid #bdcce0;border-radius:10px;font-size:14px;font-weight:650;padding:9px 16px;color:#214578;gap:8px}.guideBtn:hover{background:#eef4ff;border-color:#7995bb}
+.hero{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:4%;padding:40px 4.4%;border-radius:22px;margin:30px 0 0;color:white;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse farthest-side at 82% 100%,#234e74,transparent 92%),linear-gradient(116deg,#102741,#173866)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#fff2 .9px,transparent .9px);background-size:21px 21px;mask-image:linear-gradient(100deg,transparent 30%,black 55%,transparent 96%)}
+.kicker{font:600 11.5px/1.5 var(--mono);letter-spacing:.14em;color:#a4e5df;display:flex;align-items:center;gap:10px}.kicker span{width:22px;height:2px;background:var(--mint)}
+.intro h1{font-size:clamp(36px,3.65vw,51px);letter-spacing:.005em;line-height:1.21;margin:16px 0 14px;text-wrap:balance}
+.intro p{font-size:16px;max-width:28em;line-height:1.83;color:#d9e6f3;text-wrap:pretty}
+.actions{gap:25px;margin-top:24px}.start,.jump{font-size:14px;line-height:1.55;gap:10px;font-weight:700}.start{background:#ecfaff;color:#112f50;padding:12px 20px;border-radius:9px}.start:hover{background:#a6f5df}.jump{color:#e0ecff;padding:10px 0}.jump:hover{color:var(--mint)}
+.diagram{background:#0a244384;border:1px solid #98bde635;border-radius:15px;padding:16px 21px 15px;box-shadow:0 6px 22px #0c254128}
+.charttop{justify-content:space-between;font-size:15px;font-weight:600;gap:4px}.charttop small{font-size:11px;color:#b0c6e2;font-weight:500;padding:1px 6px;border:1px solid #a3bbd24a;border-radius:4px;margin-left:4px}
+.switch{background:#071d36a1;border:1px solid #b2c7ea2e;border-radius:8px;padding:3px;gap:3px}.switch button{color:#c7d8eb;font-size:13px;font-weight:600;padding:5px 11px;border-radius:5px;line-height:1.6}.switch button[aria-pressed=true][data-path=stop]{background:#ffcca8;color:#542d22}.switch button[aria-pressed=true][data-path=goal]{background:var(--mint);color:#104a3f}.switch button:hover{background:#ffffff1a}
+.pathchart{width:100%;margin:9px 0 12px}.clabel{font-size:15px;font-weight:600}.diagram p{font-size:13.5px;letter-spacing:.01em;color:#e1edf9;line-height:1.6;min-height:1.6em}.diagram p:before{content:"";display:inline-block;width:8px;height:8px;margin:0 8px 1px 0;border-radius:50%;background:var(--case,#ffb995)}
+#reading{scroll-margin-top:14px;height:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 263px;column-gap:6%;align-items:start;margin:42px 10px 80px}
+aside{grid-column:2;grid-row:1}.journal{grid-column:1;grid-row:1;min-width:0}.search{padding:10px 13px;background:var(--fog);border-radius:11px;gap:9px;border:1px solid #d8e2ec;color:var(--dim)}.search:focus-within{border-color:#447ac4;box-shadow:0 0 0 3px #ebf2fd}.search input{min-width:0;box-sizing:border-box;width:100%;font-size:15px;line-height:1.6;border:0;outline:none;background:none;padding:0}.search input:focus-visible{outline:none}.search input::placeholder{color:#657888}kbd{border:1px solid #dce3ea;padding:0 6px;font:13px/1.5 var(--mono);border-radius:4px;background:#fff}
+.sidegroup{margin-top:29px}.sidegroup h2,.sidebarInfo h2{font-size:15px;letter-spacing:.05em;margin:0 0 13px;color:var(--ink)}.cats{display:grid;gap:4px}
+.cat{gap:8px;justify-content:space-between;padding:10px 13px;border-radius:9px;line-height:1.55;font-size:15px;color:#42596e}.cat span{gap:12px}.cat .i{color:var(--tag,#54708f)}.cat b{font:13px/1.5 var(--mono);color:#61788b}.cat:hover{background:var(--fog)}.cat[aria-pressed=true]{background:#e9f1fe;color:#164d9d;font-weight:700}.cat[aria-pressed=true] b{color:#164d9d}
+select{padding:7px 24px 7px 11px;border-radius:8px;line-height:1.55;font-size:14px;border:1px solid var(--edge);background:white;color:#395571;max-width:100%}.sidegroup select{width:100%;padding:9px 12px}.sidegroup:empty{display:none}
+.sidebarInfo{margin-top:30px;border-top:1px solid var(--edge);padding:22px 3px 0}.sidebarInfo p{font-size:14px;color:var(--dim)}.actionLink{font-size:14px;gap:5px;color:var(--blue);font-weight:600;margin-top:12px}.actionLink:hover{text-decoration:underline}
+.listhead{justify-content:space-between;flex-wrap:wrap;gap:14px;padding-bottom:17px;border-bottom:2px solid var(--ink)}.listhead>div{gap:11px;flex-wrap:wrap}.listhead h2{font-size:27px;letter-spacing:.025em}#total{font:600 14px/1.5 var(--mono);background:#eef2f7;padding:2px 9px;border-radius:6px;color:#556881}
+.day{display:grid;grid-template-columns:125px minmax(0,1fr);border-bottom:1px solid var(--edge)}.daytitle{padding:26px 0}.daytitle time{display:inline-block;position:sticky;top:20px}.daytitle strong{display:block;letter-spacing:-.03em;font:700 24px/1.35 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}.daytitle small{font:13px/1.6 var(--mono);color:var(--dim)}
+.entry{position:relative;display:block;padding:25px 35px 25px 24px;border-left:1px solid var(--edge);overflow-wrap:anywhere}.entry+.entry{border-top:1px solid #e7ecf1}.entry:before{content:"";position:absolute;top:33px;left:-5px;border-radius:50%;background:white;border:2px solid #aabccd;width:6px;height:6px}.day:first-child .entry:first-child:before{background:#3269bc;box-shadow:0 0 0 4px #e1edff;border-color:#3269bc}
+.entry:hover,.rrow:hover{background:#f7faff}.entry:hover h3,.rrow:hover h3{color:var(--blue)}.entry h3{font-size:21px;line-height:1.52;letter-spacing:.005em;margin:9px 0 6px;text-wrap:pretty}.entry p,.rrow p{color:var(--dim);font-size:15px;line-height:1.8}
+.openArrow{position:absolute;top:29px;right:5px;color:#6c819a;transition:transform .16s}.entry:hover .openArrow,.rrow:hover .openArrow{color:var(--blue);transform:translateX(2px)}
+.meta{gap:7px;flex-wrap:wrap;font-size:13px;font-weight:600;line-height:1.58}.meta .tag{color:var(--tag);background:var(--bg);border-radius:5px;padding:2px 9px}.state{color:#5f7082;font-weight:500}.state:before{content:"·";padding-right:7px}.state.hold{color:#98602a}
+.bar{gap:14px;font-size:14px;justify-content:space-between;padding:14px 0;color:var(--dim);overflow-wrap:anywhere}.bar button,.reset{color:var(--blue);white-space:nowrap;font-weight:600}.bar button:hover,.reset:hover{text-decoration:underline}
+.capture{margin-top:20px;gap:14px;line-height:1.6;color:#194983;background:#f1f6fc;border-radius:12px;padding:12px 20px;font-size:14px}.capture b{white-space:nowrap}.capture a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.capture a:hover{text-decoration:underline}.capture button{margin-left:auto;padding:3px 0}.empty{margin:30px auto;text-align:center;line-height:2.1;background:var(--fog);border-radius:12px;padding:40px 9px}.empty p{color:var(--dim);font-size:15px}
+.rrow{position:relative;display:grid;grid-template-columns:80px 1fr;gap:15px;align-items:start;border-bottom:1px solid var(--edge);padding:20px 32px 20px 2px}.rid{font:600 17px/1.7 var(--mono);color:#2454a1}.rrow h3{font-size:18px;line-height:1.5;margin:7px 0 5px}.rrow p{font-size:14px}.rrow time{margin-left:auto;color:var(--dim);font:12px var(--mono)}.indexDesc{font-size:14px;color:var(--dim);padding-top:16px}.older{display:block;width:100%;border:1px solid var(--edge);border-radius:9px;font-size:15px;padding:13px;margin:24px 0;color:var(--blue);font-weight:700}.older:hover{background:var(--fog)}
+footer.wrap{padding:26px 0 36px;border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--dim);font-size:13px}footer a{color:var(--blue);margin-left:12px}
+[hidden]{display:none!important}
+#paper .device{font-size:13px;color:var(--dim)}#paper #checkpoint{margin-bottom:8px}#paper .actionLink{width:fit-content}
+@media(max-width:380px){body .site nav{gap:16px}body .site nav a{font-size:13px}}
+body:has(dialog[open]){overflow:hidden}
+dialog{width:min(760px,94vw);max-width:100vw;max-height:90dvh;padding:0;border:0;border-radius:20px;color:var(--ink);background:white;box-shadow:0 22px 80px #0b1d4155;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#081e39a1;backdrop-filter:blur(4px)}
+.readerTop{justify-content:space-between;gap:12px;border-bottom:1px solid #e5edf5;padding:11px 20px;flex:none}.readerTop button{padding:8px;gap:7px;font-size:14px;color:#315375;font-weight:600;border-radius:6px}.readerTop button:hover{color:var(--blue);background:var(--fog)}.readerTop #copy{margin-left:auto}.readerTop #close{font-size:18px}
+#paper{overflow:auto;overscroll-behavior:contain;padding:32px 46px 36px;overflow-wrap:anywhere;scrollbar-color:#bdcce0 transparent}#paper .meta{margin-bottom:14px}#paper h1{font-size:30px;line-height:1.45;text-wrap:pretty;letter-spacing:.005em;margin:10px 0 14px}
+#paper p{font-size:16px;line-height:1.95;margin:9px 0;color:#334b62;text-wrap:pretty}#paper .stand{color:#1a416e;font-size:18px;line-height:1.85;margin-bottom:21px}
+#paper h2{font-size:17px;margin:25px 0 6px}#paper .when{font:13px/1.6 var(--mono);color:#526b84;margin-right:5px}#paper .summary{border-left:3px solid #3976be;background:#eff6fc;margin:25px 0 4px;padding:15px 19px;border-radius:0 10px 10px 0}#paper .summary h2{margin:0 0 4px;font-size:15px;color:#174d83}#paper .summary p{margin:0;font-size:15px;line-height:1.85}.rel{display:flex;flex-wrap:wrap;gap:7px}.rel a{background:white;border:1px solid #cedcea;padding:5px 10px;border-radius:7px;font-size:14px;color:#224f85}.rel a:hover{background:#eff6fc;border-color:#8babcd}.footNav{gap:10px;justify-content:space-between;margin-top:27px;padding-top:18px;border-top:1px solid var(--edge)}.footNav a{display:inline-flex;gap:7px;align-items:center;font-size:14px;color:var(--blue);font-weight:600;padding:8px 0}.footNav a:last-child{margin-left:auto}.footNav a:hover{text-decoration:underline}
+#toast{position:fixed;left:50%;transform:translate(-50%,10px);bottom:35px;opacity:0;color:white;background:#152e4d;padding:10px 20px;border-radius:10px;pointer-events:none;transition:opacity .2s,transform .22s;z-index:10}#toast.show{opacity:1;transform:translate(-50%,0)}
+.guideStage,.exhibit{border-radius:14px;margin:17px 0 22px;padding:20px 23px;background:#eff5fa}.guideStage{background:#142f53;color:white}.guideStage svg,.exhibit svg{width:100%;height:auto}.guideStage figcaption,.exhibit figcaption{margin-top:12px;font-size:13px;line-height:1.6;color:var(--dim)}.guideStage figcaption{color:#d6e4f7}.meter{display:flex;gap:5px;margin:0 0 18px}.meter a{flex:1;padding:5px 0}.meter span{height:4px;display:block;border-radius:3px;background:#dbe6f1}.meter .on span,.meter a:hover span{background:#2765b6}.readno{font:600 13px/1.7 var(--mono);letter-spacing:.07em;color:#25598f}.factgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#c8d7e5;border:1px solid #c8d7e5;border-radius:12px;overflow:hidden;margin:17px 0}.factgrid span{padding:17px;font-size:14px;background:#f1f6fa}.factgrid strong{font:600 29px/1.25 var(--mono);display:block;color:#194e86;margin-bottom:4px}.flow{display:flex;align-items:stretch;gap:15px;margin:20px 0}.flow span{flex:1;position:relative;display:grid;place-content:center;padding:13px 7px;text-align:center;background:#edf4fc;border-radius:10px;color:#1d4a80;line-height:1.5;font-size:14px}.flow b{font:600 16px/1.65 var(--mono);display:block}.flow span+span:before{content:'›';position:absolute;top:50%;transform:translate(-13px,-50%);color:#738ca6;font-size:19px}
+.tally{padding:16px 18px;margin:21px 0;background:#ecf7f6;color:#174c4d;border-radius:11px;font-size:14px;line-height:1.9}.tally b{display:block;font-size:16px}.guideStage .miniTitle{font-size:19px;margin-bottom:12px}.guideStage .sample{display:flex;gap:14px;padding:12px 0;border-top:1px solid #416284;align-items:center;font-size:15px}.sample b{color:#9bead8;white-space:nowrap}.sample .i{color:#9bead8}
+#paper .refbox{padding:20px;background:#fff7e8;border-radius:12px;margin-top:25px}#paper .refbox h2{margin-top:0;color:#775317;font-size:16px}#paper .refbox p{font-size:15px;color:#503b23}.refbox a{display:block;padding:4px 0;font-size:14px;color:#2053aa;text-decoration:underline;text-underline-offset:3px}.private .rrow{overflow-wrap:anywhere}.private .rrow .rid{font-size:14px}.private .rrow small{font-size:12px}.private .rrow h3{font-size:16px}
+@media(max-width:1000px){
+.wrap{width:94%}.hero{padding:34px 3.2%;gap:3%;margin-top:22px}.intro h1{font-size:36px}.intro p{font-size:15px}.layout{grid-template-columns:minmax(0,1fr) 225px;column-gap:4%;margin:34px 0 64px}.day{grid-template-columns:87px 1fr}.daytitle strong{font-size:21px}.entry{padding-left:19px}.entry h3{font-size:19px}.diagram{padding:13px 15px}.charttop{font-size:14px}.switch button{font-size:12px;padding:5px 8px}.site nav{gap:19px}.top{gap:24px}.intro h1{letter-spacing:0}.hero .actions{margin-top:18px}.hero .kicker{font-size:10px}
+}
+@media(max-width:820px){
+.wrap{width:92%}.layout{display:flex;flex-direction:column;gap:19px;align-items:stretch}.cats{display:flex;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.cat{gap:6px;white-space:nowrap;border:1px solid var(--edge);padding:7px 11px;font-size:14px}.cat span{gap:5px}.cat[aria-pressed=true]{border-color:#bdcff3}.cat b{font-size:11px}.sidegroup h2,.sidebarInfo,kbd{display:none}.sidegroup{margin-top:12px}.sidegroup select{width:auto}.layout{margin-top:24px}.hero{grid-template-columns:1fr;gap:23px;padding:30px 6%}.intro h1{font-size:39px}.intro h1 br{display:none}.intro p{max-width:100%}.diagram{max-width:540px;justify-self:center;width:100%;padding:14px 20px}.top{gap:20px}.brand{gap:9px}.brand strong{font-size:20px}.brand strong span{font-size:17px}.brand svg{width:34px}.site nav a{font-size:14px}.guideBtn{font-size:13px;padding:8px 11px}.day{grid-template-columns:100px 1fr}.daytitle strong{font-size:22px}.search input{font-size:16px}.private .top{height:auto;min-height:75px;flex-wrap:wrap;gap:4px 14px;padding-top:12px}.private .site nav{order:3;height:45px;width:100%}
+}
+@media(max-width:650px){
+.top{height:auto;min-height:92px;padding-top:12px;flex-wrap:wrap;gap:4px 9px}.brand{gap:8px}.brand strong{font-size:20px}.brand strong span{font-size:17px}.brand svg{width:32px;height:32px}.guideBtn{font-size:13px;padding:7px 10px;gap:6px}.site nav{order:3;height:43px;width:100%;gap:26px}.site nav a{font-weight:700}.top .badge{font-size:11px;padding:1px 5px}.hero{margin-top:15px;padding:23px 19px 18px;gap:18px;border-radius:17px}.intro h1{font-size:clamp(27px,7.5vw,36px);line-height:1.3;margin:11px 0 8px}.intro h1 br{display:block}.intro p{font-size:14px;line-height:1.75}.hero .kicker{font-size:10px}.actions{gap:20px}.hero .actions{margin-top:15px}.start,.jump{font-size:13px;gap:6px}.start{padding:9px 15px}
+.diagram{padding:10px 12px 11px;border-radius:11px}.diagram p{font-size:12px;letter-spacing:-.01em}.diagram p:before{width:6px;height:6px;margin-right:6px}.charttop{font-size:13px}.charttop small{font-size:10px;padding:1px 4px;margin-left:0}.switch{gap:1px;padding:2px}.switch button{padding:5px 8px}.clabel{font-size:18px}.pathchart{margin:6px 0 9px}.listhead h2{font-size:22px}.listhead>div{gap:6px}#total{font-size:12px;padding:2px 5px}.listhead{gap:5px;padding-bottom:11px}.selectors select{font-size:13px;padding:6px}.search{padding:8px 12px}.cat .i{display:none}.cat{padding:7px 10px}.day{display:block}.daytitle{padding:15px 0 0}.daytitle time{position:static;display:flex;align-items:center;gap:8px}.daytitle strong{font-size:17px;letter-spacing:0;color:#234b72}.daytitle small{font-size:12px}.entry{border:0;padding:15px 18px 18px 0}.entry:before{display:none}.entry h3{font-size:18px;margin:7px 0 5px}.entry p{font-size:14px}.openArrow{right:0;top:19px;font-size:14px}.meta{gap:5px;font-size:12px}.meta .tag{padding:2px 7px}.rrow{grid-template-columns:43px minmax(0,1fr);gap:7px;padding:17px 17px 18px 0}.rrow .rid{font-size:14px}.rrow h3{font-size:17px}.rrow time{font-size:11px}.private .rrow .rid{font-size:11px}.private .rrow .meta{font-size:11px}
+.capture{margin-top:12px;font-size:13px;gap:8px;padding:11px 10px}.layout{margin-bottom:36px}.layout aside{min-width:0}.sidebarInfo{display:none}.layout select{min-height:34px}
+dialog{width:100%;max-height:100dvh;height:100dvh;border-radius:0}.readerTop{padding:max(10px,env(safe-area-inset-top)) 12px 10px}.readerTop button{font-size:13px;padding:8px 5px}
+#paper{padding:23px 21px max(30px,env(safe-area-inset-bottom))}#paper h1{font-size:24px;line-height:1.4}#paper .stand{font-size:17px}#paper p{font-size:15px}.guideStage,.exhibit{padding:15px}.guideStage .sample{font-size:14px}.flow{gap:12px}.flow span{font-size:13px}.flow b{font-size:14px}.flow span+span:before{transform:translate(-9px,-50%)}.factgrid span{padding:13px}.factgrid strong{font-size:23px}.footNav a{font-size:13px}.refbox{padding:12px}footer.wrap{font-size:12px}.summary p{font-size:14px}
+}
+@media(max-width:380px){.brand .badge{display:none}.private .brand strong span:after{content:" · 私人";font-size:11px;color:#955c1e}.hero{padding:20px 13px 14px}.listhead{gap:8px}.selector{gap:5px}.diagram{padding:8px}.charttop small{display:block;width:max-content;border:0;margin-top:-5px}.cat b{display:none}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:appear .2s ease-out}@keyframes appear{from{opacity:.2;transform:translateY(6px)}}.stroke{animation:trace .5s ease-out}@keyframes trace{from{stroke-dasharray:0 800}to{stroke-dasharray:800 0}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.site,aside,.actions,.switch,.readerTop,.footNav,.rel,.selectors,.guideBtn,footer,#toast,.capture{display:none!important}.layout{display:block}.hero{color:#14354a;background:white;display:block}.hero p{color:#163048}.diagram{display:none}.entry,.rrow{break-inside:avoid}body:has(dialog[open])>*:not(dialog){display:none!important}dialog[open]{position:static;overflow:visible;box-shadow:none;display:block;max-height:none;height:auto;width:100%}#paper{overflow:visible;padding:0}body:has(dialog[open]){overflow:visible}}</style>
+</head>
+<body>
+<a href="#reading" class="skip">跳去紀錄</a>
+<header class="site"><div class="wrap top">
+<a href="#home" class="brand" aria-label="NQ 研究手記首頁"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1b4791"/><path d="M7 27L16 12L24 28L33 13" stroke="white" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="13" r="4" fill="#85f0d5"/></svg><strong>NQ <span>研究手記</span></strong></a>
+<nav aria-label="主要導覽"><a href="#now">近況</a><a href="#log" data-view="log">時間線</a><a href="#rounds" data-view="rounds">研究索引</a></nav>
+<a class="guideBtn" href="#guide/1"><span data-ico="book"></span>3 分鐘導讀</a>
+</div></header>
+<main class="wrap">
+<section class="hero" id="hero" aria-labelledby="headline">
+<div class="intro">
+<div class="kicker"><span></span> NQ &nbsp; / &nbsp; RESEARCH JOURNAL</div>
+<h1 id="headline">方向睇啱，<br>點解都會被掃走？</h1>
+<p>我用納斯達克 100 指數期貨嘅成交紀錄，研究價格先到邊個位、途中行幾遠，同埋幾時要推翻自己嘅假設。</p>
+<div class="actions"><a href="#guide/1" class="start">由頭睇起 <span data-ico="arrow"></span></a><a class="jump" href="#log">最新紀錄 <span data-ico="down"></span></a></div>
+</div>
+<div class="diagram" role="group" aria-label="切換兩條示意價格路徑">
+<div class="charttop"><span>價格路徑 <small>示意</small></span><div class="switch"><button type="button" aria-pressed="true" data-path="stop">先到止蝕</button><button type="button" aria-pressed="false" data-path="goal">先到目標</button></div></div>
+<svg class="pathchart" viewBox="0 0 482 221" role="img" aria-labelledby="chartTitle chartDesc">
+<title id="chartTitle">同樣嘅目標價，兩種到價次序</title><desc id="chartDesc">入場之後先跌至止蝕位，其後回升至目標。</desc>
+<defs>
+<pattern id="grid" width="34" height="21" x="4" y="6" patternUnits="userSpaceOnUse"><path d="M34 0H0V21" stroke="#a9cafe" stroke-opacity=".14" fill="none"/></pattern>
+<linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#89e9d6" stop-opacity=".11"/><stop offset="1" stop-color="#89e9d6" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="4" y="6" width="408" height="189" fill="url(#grid)"/>
+<g fill="none" stroke-width="1.2" stroke-dasharray="4 5"><path d="M4 27H414" stroke="#7be8ce" opacity=".8"/><path d="M4 111H414" stroke="#acc3e4"/><path d="M4 174H414" stroke="#ffac85" opacity=".85"/></g>
+<g class="clabel"><text x="429" y="32" fill="#89f2d4">目標</text><text x="429" y="116" fill="#ebf2ff">入場</text><text x="429" y="179" fill="#ffb995">止蝕</text></g>
+<path d="M4 150 13 147 20 158 29 144 34 140 40 144 47 124 53 132 58 113 66 126 75 120 83 124 89 104 96 111" stroke="#84a0bf" stroke-width="2" fill="none"/>
+<path d="M96 6V195" stroke="#d0e0fc" opacity=".4" stroke-dasharray="2 3"/>
+<path id="ghost" d="" fill="none" stroke="#c4d9f7" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/>
+<path id="area" fill="url(#wash)"/>
+<path id="line" d="" fill="none" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="96" cy="111" r="4.8" stroke="#fff" stroke-width="2" fill="#173c64"/>
+<g id="hit"><circle r="15" opacity=".15"/><circle r="5.5" stroke="#112d50" stroke-width="2"/></g>
+<g font-size="12" fill="#bbcee7"><text x="96" y="215" text-anchor="middle">決定入場</text><text x="410" y="215" text-anchor="end">時間 →</text></g>
+</svg>
+<p id="chartNote" aria-live="polite"></p>
+</div>
+</section>
+<div id="returning"></div>
+<div id="reading" tabindex="-1"></div>
+<div class="layout">
+<aside>
+<label class="search"><span data-ico="search"></span><input type="search" id="search" aria-label="搜尋" autocomplete="off" maxlength="100" placeholder="搜尋主題、輪次…" /><kbd>/</kbd></label>
+<div class="sidegroup"><h2>按分類查閱</h2><div id="cats" class="cats"></div></div>
+<div id="subfilter" class="sidegroup"></div>
+<div class="sidebarInfo" id="extra"></div>
+</aside>
+<section class="journal" aria-labelledby="listtitle">
+<div class="listhead"><div><h2 id="listtitle">研究日誌</h2><span id="total"></span></div>
+<div class="selectors"><select id="month" aria-label="篩選月份"></select><select id="sort" aria-label="排列次序"></select></div></div>
+<div id="current"></div>
+<div id="items"></div>
+</section>
+</div>
+</main>
+<footer class="wrap"><div>NQ 研究手記 &nbsp; / &nbsp; <span id="stamp"></span> · 香港時間</div><div>歷史研究紀錄，未經實盤驗證。<a href="#home">返回頁首 ↑</a></div></footer>
+<dialog id="reader" aria-labelledby="articleTitle"><div class="readerTop"><button id="back" title="返回" aria-label="返回"><span data-ico="left"></span><span id="backLabel">返回</span></button><button id="copy" type="button"><span data-ico="link"></span><span>複製連結</span></button><button id="close" aria-label="關閉"><span data-ico="x"></span></button></div><div id="paper" tabindex="-1"></div></dialog>
+<div id="toast" role="status"></div>
+<noscript>請開啟 JavaScript 閱讀時間線，或用支援 JavaScript 嘅瀏覽器開啟本頁。</noscript>
+<script type="application/json" id="index">{"notes":[{"id":"field-notes","date":"2026-12-29","tags":["紀錄","驗證"],"state":"已整理","rounds":["R27","MAP","P1"],"title":"隔一個月再翻開，仲講得清楚嗎？","lead":"我把散落喺不同項目嘅紀錄放返上同一條時間線。每次改口，都要搵得返令我改觀嘅證據。","change":"以前同一個「冇分別」，可以指同普通時間比、同相近波幅比，亦可以指同隨機價位比。今次分開寫研究問題、比較對象、結果同仍然未解決嘅部分。","finding":"索引收錄 R1 至 R30，另列機率地圖同重疊區試驗。編號只代表研究題目，當中有未執行嘅草稿。重複改動參數亦唔會當成幾萬種獨立策略。","next":"由一張具體盤面檢查定義。下一次要改模型，先寫低邊一個觀察會令我改變決定。"},{"id":"prototype","date":"2026-12-29","tags":["工具","邏輯"],"state":"構思中","rounds":["MAP","R27"],"title":"下一個原型，先遮住未來走勢","lead":"我想喺歷史圖上揀一刻，先記低當時點諗，再揭開後面嗰段價格。","change":"將「想留意」、「有反應」、「符合入場條件」分開。回放時保留最初嘅預測，市場有新資料就另外存一份，方便事後比較。","finding":"呢個係設計提議。之前做過靜態圖同統計表，仲未有一個完成實盤驗證嘅決策工具。","next":"先整一段可以自己驗收嘅回放。睇識唔識分辨目標先到、失效先到，同時限內兩邊都未到。"},{"id":"absorption","date":"2026-12-26","tags":["邏輯","驗證"],"state":"待釐清","rounds":["R27"],"title":"大單早咗 117 秒，算唔算吸收？","lead":"逐筆重看一個被標示為「吸收」嘅片段，發現大賣單出現時，價格根本未到支撐區。","change":"我將大單時間、第一次觸區同其後反應排成一條線。舊程式只要求指定期間內出現過大單，再檢查區域有冇守住。兩件事可以隔得好遠。","finding":"呢個例子可以推翻「每個標記都係大單喺區內被接住」嘅說法。至於點先符合實際睇盤習慣，仍然要對圖。單憑錯配，推斷唔到改完之後會唔會有優勢。","next":"收起未來價格，先喺圖上標出大單、觸區同確認嘅時刻，留一批未睇過嘅案例做第二次核對。"},{"id":"breach","date":"2026-12-26","tags":["邏輯","數據"],"state":"待釐清","rounds":["R27"],"title":"穿過再收返，同一直守住係兩回事","lead":"兩條路徑可以喺決定入場嗰秒收喺同一個價，但中途有一條已穿過區域。","change":"我逐秒對返舊研究收錄嘅事件。研究文字講入場前已經穿過遠邊就剔除，程式揀案例時就只睇決定嗰刻嘅收價。","finding":"用逐筆成交、每秒收價，或者最後收價去判斷，入選嘅案例相差好大。呢個差異會改變研究緊邊種機會。","next":"先定義掂邊、穿邊同收返分別點處理。保留舊版本，避免用邊種結果最好睇去揀定義。"},{"id":"break-even","date":"2026-12-26","tags":["持倉","驗證"],"state":"已核算","rounds":["R27"],"title":"移保本之前，張單仲喺唔喺度？","lead":"如果價格先掃止蝕，之後先升到目標，呢段路徑唔應該計入「可以移保本」嗰批單。","change":"先用舊研究嘅原定止蝕逐秒核對，再由到達指定浮盈、當時仍然持倉嗰批案例出發，數有幾多次返到入場價。","finding":"篩走早已出場嘅路徑後，返回入場價仍然常見。單靠回訪比例判斷唔到移保本好壞，尾市部分案例嘅觀察時間亦較短。","next":"用相同入場逐筆比較移與唔移。分開數避過嘅虧損、錯過嘅盈利同兩者結果相同嘅情況。"},{"id":"protection","date":"2026-12-26","tags":["模型","驗證"],"state":"已核算","rounds":["R27","R24"],"title":"逐欄拆開模型，邊一欄帶來改善？","lead":"舊結果表有一項預測改善。將加入嘅條件拆開，先見到一個價格背景欄位已經可以解釋大部分差距。","change":"保留原本嘅時期同樣本，重建基準模型同完整模型。再單獨加入開市區間方向，並做一次移除該欄嘅比較。","finding":"抽走該欄後改善消失。兩組案例離目標有幾遠、仲剩幾耐亦唔一樣。今次係事後診斷，未能證明訂單流本身有額外預測力。","next":"控制目標距離、失效距離同時間，再測新增資料有冇幫助。"},{"id":"x4","date":"2026-12-26","tags":["模型","數據","驗證"],"state":"已核算","rounds":["R18","R21","MAP"],"title":"同一批大單，點解可以話郁得多，又可以話郁得少？","lead":"同一般時段比，之後行得比較遠。換成相近波幅做對照，結果就反過來。","change":"我用同一批紐約時段事件，逐一重算往後半小時有冇向任何一邊行到指定距離。再分別同同時段平均、考慮近期波幅嘅模型比較。","finding":"用早一段資料訓練，再預測後一段，差距仍在。呢個觀察只講走幅，同做多或做空嘅勝率無法互換。市場本身處於活動高峰都可能解釋一部分差距。","next":"加入同樣急速、但冇指定大單訊號嘅價格片段做對照，檢查事件揀選本身嘅影響。"},{"id":"alignment","date":"2026-12-26","tags":["數據","驗證"],"state":"已核算","rounds":["R18","MAP"],"title":"兩張表相差 156 次，實際有幾多行對唔上？","lead":"淨差額會掩蓋兩邊各自獨有嘅事件。同日、同秒、同類、同方向逐筆配對，先搵到真正差異。","change":"機率地圖多出 183 個事件，較早版本亦有 27 個獨有事件。兩邊合共 210 個無法直接配對，淨差先係 156。","finding":"補回交易日會同時改變往後嘅滾動門檻。就算兩邊都收錄同一秒，計算平均波幅用嘅日期唔同，都可以改變是否到價。","next":"保存每次計算用嘅交易日清單，先對事件，再比較整體百分比。"},{"id":"p1","date":"2026-12-26","tags":["驗證","數據"],"state":"已核算","rounds":["P1"],"title":"入場嗰秒計早咗，改變幾多個結果？","lead":"舊程式用一秒最後嗰口價入場，卻用埋同一秒較早嘅低位判斷止蝕。","change":"抽出隨機時刻對照，將結果由下一秒開始重計。分開記低「有機會受影響」同「最終分類真係改變」。","finding":"逾萬個對照中，最終只有 7 個分類改變。確認錯誤存在，亦知道今次修正對呢一項結果影響細。真區同隨機區嘅入場方式唔同，呢個數字唔適用於嗰兩組。","next":"將時間先後檢查放入其他試驗，避免把入場之前嘅價位當成入場後結果。"},{"id":"seconds","date":"2026-12-26","tags":["數據","驗證"],"state":"已核算","rounds":["R18","MAP"],"title":"一組成交跨過兩秒，幾時先算見到大單？","lead":"舊資料把整組成交量記喺第一筆嘅時間。有時要等到下一秒，先會知道總量過咗門檻。","change":"由原始逐筆成交重建分組，比較當秒已經收到嘅成交量同最終總量，檢查當刻可唔可以發出訊號。","finding":"核對過嘅資料源中，確有少量入選事件牽涉跨秒。今次只量度認定時間嘅風險，冇推斷全部訊號都會受同樣影響。","next":"後續保留第一筆時間同首次達標時間。實時模擬只可以用當刻已知嘅成交。"},{"id":"audit","date":"2026-12-20","tags":["紀錄","驗證"],"state":"已整理","rounds":["R1","R17","R27","MAP"],"title":"將「冇分別」拆返做一條可以驗嘅問題","lead":"整理每輪用過嘅定義、資料、對照同結論，再記低仲差邊一步先可以相信個結果。","change":"為每項研究分清楚只睇過報告、睇過程式、試過人造反例，定已經由歷史資料重算。比較對象亦逐一列明。","finding":"第一輪整理只去到文件同程式核對。當時未有數據重算，後來嘅數字另開 12 月 26 日條目。","next":"優先處理可能改變收錄案例、時間先後同結論嘅問題。"},{"id":"intent","date":"2026-12-20","tags":["工具","持倉"],"state":"已整理","rounds":["R27","MAP"],"title":"由「畫一個框」到入場前後兩個問題","lead":"入場前，我想知道邊度值得留意。成交之後，我關心嘅係仲有幾多空間、邊個價位會先到。","change":"將提示拆成發現區域、接近、觸及、見到反應同符合入場條件。研究上另外保留交易者有興趣、但模型冇提示嘅機會。","finding":"冇提示可能係資料不足，亦可能係條件未齊。機會評分同到價機率要分開解釋。最後決定同落單仍由人負責。","next":"用未見過嘅歷史片段比較自己同模型漏睇嘅地方。仍屬產品需求。"},{"id":"gex-plan","date":"2026-12-19","tags":["數據","模型"],"state":"未執行","rounds":["R25"],"title":"延遲收到嘅 GEX，應該點樣驗？","lead":"同一日嘅資料，如果收市後先收到，就唔可以用嚟解釋當日開市時嘅決定。","change":"將日更、每週更新、延遲收到同即時快照分開。先查標的、時間、覆蓋同每次發佈時真正可見嘅內容。","finding":"原本嘅 R25 草稿想研究觸及參考線後嘅反應。後來新增「加入 GEX 能否改善到價預測」嘅問題，兩個都未有正式結果。","next":"先核對可用時刻。資料唔夠就記低缺口，唔會當做 GEX 無效。"},{"id":"manual","date":"2026-12-19","tags":["持倉","模型"],"state":"已整理","rounds":["MAP","R27"],"title":"親手揀嘅入場，同所有機會要分開計","lead":"每日固定時刻、客觀訊號出現、到自己真係成交，係三個唔同起點。","change":"記錄每個起點當時見到嘅資料、關注位、失效位同期限。持倉中途更新就只睇餘下時間。","finding":"如果先掂失效位再到目標，圖表上兩邊都有到，交易已經提早結束。所以要保留先後次序，亦要保留兩邊都未到嘅情況。","next":"固定起點同個人選擇分開驗。更新嘅預測唔可以覆蓋最初嗰份。"},{"id":"power","date":"2026-11-23","tags":["驗證","紀錄"],"state":"已修訂","rounds":["R6","R11","R12","R15"],"title":"未過關，係效果細定樣本少？","lead":"有啲研究一共只得少量獨立交易日，再切時段同條件就更難判斷。","change":"加入確認期同盲測前嘅檢定力估計。先寫低預期效果、樣本量同判斷準則，再決定資料能否回答問題。","finding":"過去嘅弱結果未必已排除細效應。仲未逐項補做呢個檢查，唔會全部改成已證實無效。","next":"對照新標準，將未能驗證同有足夠證據擱置分開。"},{"id":"clock","date":"2026-11-16","tags":["驗證","邏輯"],"state":"已修訂","rounds":["R30","R27","R23"],"title":"將時鐘校準，92 個方向結果歸零","lead":"如果一個訊號要等觸區之後先有資料確認，就唔可以由觸區嗰刻開始計成績。","change":"原先計法用了之後一段時間嘅反應去選案例，卻把同一段反應計入預測結果。我將起點移到資料齊備嗰刻，再按原有條件重跑。","finding":"該組通過方向篩選嘅結果由 92 個跌到 0 個。呢次修正針對 R30 引用 R27 特徵嗰一組。其他研究仍要獨立驗時間。","next":"將「發生」、「知道」、「可以採取行動」分成三個時間欄位。"},{"id":"regime","date":"2026-11-16","tags":["模型","持倉"],"state":"已整理","rounds":["R29","R30"],"title":"把舊訊號按市況拆開，搵到咩？","lead":"由固定盈虧距離到市況分組，累計搜尋期登記已有至少 67,501 項測試。","change":"部分測試只係同一個想法改時間窗、距離或市場狀態。為免誇大證據，分別記錄試過幾多組、幾多項通過篩選，同最後保留咩解釋。","finding":"R30 有 702 組通過最後篩選，主要反映走幅、到價同回訪。相同事件可以出現喺多組。到目前仍未確認穩定嘅 NQ 方向優勢。","next":"保留結果表，同時記低失敗版本，避免下一輪換名又試同一件事。"},{"id":"pilot","date":"2026-11-16","tags":["工具","持倉"],"state":"已整理","rounds":["P1"],"title":"第一次將重疊區畫成機率框","lead":"由示意圖走到歷史試算。返到重疊區之後，向上、向下各行到幾遠？","change":"以不同時限同距離做比較，將常用參考位同逆向走幅放喺同一幅圖。加入隨機區同隨機時刻做對照。","finding":"真區之後兩邊都可以行得更遠。試驗只覆蓋搜尋期，當時未做完整波幅配對。之後另查出隨機時刻嘅先後次序問題。","next":"正式比較之前，先統一入場價同觀察起點嘅定義。"},{"id":"seals","date":"2026-11-16","tags":["數據","驗證"],"state":"已整理","rounds":["R29","R30"],"title":"點樣保留真正未睇過嘅資料？","lead":"分開用嚟搵假設、核對假設同最後驗證嘅數據，記錄每次用過邊一段。","change":"加入讀取限制、測試登記同覆核清單。已知結果嘅項目，日後唔可以再用相同期間當成全新驗證。","finding":"檔案有封存，同研究者完全未見過某個結果，係兩回事。之後審計發現部分紀錄要按原有報告補對。","next":"每次開新問題，先說明訊號、量度結果同已接觸嘅日期。"},{"id":"zones","date":"2026-11-14","tags":["邏輯","驗證"],"state":"待釐清","rounds":["R26","R27","R28"],"title":"掂到、反彈、確認入場，應該由邊一步計？","lead":"畫到一個區、等價格返嚟、睇到反應，三件事發生喺不同時間。","change":"先比較舊區同隨機區，再加入觸及次數、附近成交同反應等條件，另查掃穿後收返同回測。","finding":"原本固定等待時間嘅寫法未顯示穩定方向改善。後續審計發現「穿過遠邊」同「大單被吸收」未必符合盤面意思。","next":"保留原判斷及其適用範圍。另看 12 月嘅兩篇逐秒核對。"},{"id":"map","date":"2026-11-13","tags":["模型","工具"],"state":"已整理","rounds":["MAP","R18","R22"],"title":"由結果表到一張可以讀嘅地圖","lead":"把「可以行幾遠、幾耐到、邊邊先到、之後返唔返嚟」放喺同一個閱讀次序。","change":"同一個事件分時限、距離同方向呈現。把同時段平均同加入波幅嘅模型預測分開，讀每個數字之前先睇對照。","finding":"部分普通分鐘嘅到價機率有跨時期校準。至於邊邊先到、或者人手選中嘅機會，需要另外驗證。","next":"每個機率旁邊保留樣本範圍、期限同比較對象。"},{"id":"blind","date":"2026-11-13","tags":["驗證","模型"],"state":"已整理","rounds":["R12","R13","R15","R21","R23","R24"],"title":"換一段資料，幾多個想法仲企得住？","lead":"把留下嘅候選交畀未參與挑選嘅時期，按原定標準重新判斷。","change":"分開市場、標的同預測問題。有啲訊號衡量波幅，有啲研究其他標的嘅日線策略，不能合併成一個勝率。","finding":"部分紐約時段波幅現象保留。其他候選有啲未達標、有啲樣本太少。後來再為驗證加入檢定力要求。","next":"保存失敗、未能驗證同只供描述三種紀錄。"},{"id":"feed","date":"2026-11-13","tags":["數據","工具"],"state":"已整理","rounds":["R18","R20","MAP"],"title":"同一日行情，點解兩邊筆數會唔同？","lead":"一張大單可以拆成多筆成交。資料供應方式改變，速度同大單數量都可能跟住變。","change":"整合 ATAS 匯出同逐日資料，先核對時間、方向、總量同缺日，再看不同來源嘅分組。","finding":"補日令資料更完整，亦可能改變其後計算門檻用嘅日子。唔可以只對總成交量。","next":"留下來源標記，另查成交組跨秒造成嘅影響。"},{"id":"baseline","date":"2026-11-12","tags":["模型","驗證"],"state":"已修訂","rounds":["R17","R18","R19","R20"],"title":"「平時」講緊邊一種平時？","lead":"大單多數喺市場已經好活躍嗰陣出現。直接同安靜時段比，好容易誤會。","change":"由同鐘數平均，逐步加入近期價格波幅、盤中位置同市場狀態。另把價位距離相近嘅對照獨立記錄。","finding":"較細緻嘅比較令部分早期結論消失。價格基準本身亦值得驗證，但統計模型唔代表任何一套人手價格形態。","next":"同一批事件同時列出實際值、時段平均同模型預期。"},{"id":"screen","date":"2026-11-12","tags":["邏輯","模型"],"state":"已整理","rounds":["R5","R6","R7","R8","R9","R10","R11","R12","R13","R14","R15","R16"],"title":"由突破到收市，逐類排除假設","lead":"試過開市區間突破、成交分布、日曆效應、日內動量同均值回歸等問題。","change":"先寫比較條件，再按時期重看。將唔同市場、時間尺度同不足樣本分開，研究索引逐項列出。","finding":"有一段時間突出嘅結果，換時期可以反轉。部分題目用其他標的作研究，亦有程式未齊嘅舊報告。","next":"保留原有分類。若要重開，先記低舊證據未回答到嘅問題。"},{"id":"first","date":"2026-11-11","tags":["數據","邏輯"],"state":"已整理","rounds":["R1","R2","R3","R4"],"title":"第一個問題，大單出現之後會點走？","lead":"先將 NQ 逐筆成交按交易日整理，再去睇大單、買賣差同價格反應。","change":"我將同一批市場資料切成每日摘要、事件同時間表。原始逐筆資料同生成嘅研究樣本分開，方便追返起點。","finding":"以大單掃過嘅最遠價位做起點，可以製造出好似反彈嘅錯覺。後來改用更貼近當刻可以觀察到嘅價格。","next":"所有新問題先講清楚觸發時刻、比較對象同觀察窗。"},{"id":"tools","date":"2026-11-10","tags":["工具","邏輯"],"state":"已整理","rounds":["R3","R22"],"title":"圖上面嘅區域，點樣先算完結？","lead":"比較兩套畫面嘅 Effort 同開市區間分類。有時方向唔一致，只因為採用咗唔同收價。","change":"將區域開始、確認、失效同交易時段分界逐一拆開。後續再修訂歷史統計可以取用嘅範圍。","finding":"畫面一致係檢查規則嘅一步。就算兩張圖一樣，都未證明該區域有預測能力。","next":"保存可重現嘅對照案例，將判圖問題同預測效果分開。"},{"id":"sessionpath","date":"2026-11-09","tags":["工具","模型"],"state":"已整理","rounds":["R5","MAP"],"title":"由 SessionPath 學到點樣問路徑問題","lead":"我整理咗一個私人中文閱讀版本，逐段研究時段、距離同價格路徑點樣連起來。","change":"將問題由「會升定跌」展開成上面邊個位有機會到、下面有幾多空間、要等幾耐。之後再用自己嘅 NQ 研究做比較。","finding":"中文整理同本機延遲資料填入方便閱讀。原作同自己嘅實證研究分開記錄，原網站內容留喺原處。","next":"機率旁邊寫清楚時間窗、起點同統計範圍。"},{"id":"practice","date":"2026-10-21","tags":["工具","驗證"],"state":"已整理","rounds":[],"title":"練習場嘅分數究竟計緊乜？","lead":"將課程案例整理成判圖練習，再檢查固定目標同原有離場紀錄有咩不同。","change":"對返 53 個有評分嘅案例。固定目標同止蝕先後可以用作共同標準，但唔會完整反映中途移保本或提前平倉。","finding":"部分後加條件係睇過輸單之後先整理。原樣本分數再高，都要另找未參與定義嘅案例。","next":"把已知例子留作練習，另用未見過嘅例子做驗證。"},{"id":"gex","date":"2026-10-19","tags":["工具","數據"],"state":"已整理","rounds":["R25"],"title":"把期權參考位放返落時間線","lead":"先有一個可以逐段回放 GEX 參考位嘅工具，再追問每個時點可以知道幾多。","change":"把當時價格、不同參考位同更新時間並排。後續加入盤中更新嘅檢視方式。","finding":"可以重播舊畫面，同有完整、可用於歷史驗證嘅即時快照，係兩件事。","next":"分清楚資料本身嘅時間、收到時間同可用標的。"},{"id":"replay","date":"2026-10-18","tags":["數據","驗證"],"state":"已整理","rounds":[],"title":"131 個案例，唔等於 131 張成交單","lead":"一次講解可以冇落單、有掛單但未成交，亦可能缺少判斷所需畫面。","change":"先按案例編號逐項核對，再將有清晰入場同結果嘅交易分開，保留無法判定嘅原因。","finding":"唔同狀態要有獨立分母。用所有講解片段直接計勝率，會將未成交同資料不足混埋。","next":"訓練時遮住答案，將未見結果嘅判斷另行記錄。"},{"id":"management","date":"2026-09-21","tags":["持倉","模型"],"state":"已整理","rounds":[],"title":"每日停手規則會改變後面邊幾張單？","lead":"假設朝早已經停手，下午嗰張單就冇可能同時發生。","change":"早期試過比較倉位、到達每日目標後停手，同不同離場安排。每次改規則都要由當日起點按次序重播。","finding":"當時嘅研究依賴舊一版交易定義。後來重新審視課程內容，所以保留為歷史嘗試，唔沿用表現數字。","next":"先固定入場同風險定義，先至可以比較管理方式。"},{"id":"origin","date":"2026-09-18","tags":["紀錄","工具"],"state":"已整理","rounds":[],"title":"從一套規則，開始留低版本","lead":"最早想解決嘅問題好簡單，改咗入場或者離場方式之後，點樣知道差異來自邊一步？","change":"先保存當時可以重現嘅版本，再逐項記錄執行假設、觸發規則同結果。呢批工作後來延伸到練習、回放同 NQ 研究。","finding":"唔同版本用嘅入場、目標同時間可以唔同。比較前要先對清楚問題。","next":"保留每次轉向嘅原因，方便日後由同一條問題接住做。"}],"rounds":[{"id":"R1","date":"2026-11-11","tags":["邏輯"],"state":"待複核","title":"大單之後，價格點行？","change":"把大單、吸收、異常買賣差同開市區間突破分開觀察。","finding":"第一版起點可能落喺掃單最末一口。要先確定觀察者幾時睇到訊號，先可以比較後市。","note":"first"},{"id":"R2","date":"2026-11-12","tags":["數據"],"state":"待複核","title":"由成交記錄到反應時間","change":"將大單、成交量分布、成交速度同 Effort 放上同一條時間線。","finding":"時間表有助查原始案例，部份價位嘅起點同確認時間要再對。","note":"first"},{"id":"R3","date":"2026-11-12","tags":["模型"],"state":"可參考","title":"開市區間以外有幾大機會到價？","change":"按初段價格區間分類，記錄之後觸及參考位嘅比例。","finding":"保留描述表。統計到幾點會影響結果，未能確認加入訂單流可以改善方向預測。","note":"tools"},{"id":"R4","date":"2026-11-12","tags":["模型"],"state":"待複核","title":"把上下兩邊嘅走幅畫出嚟","change":"將多種事件後嘅順向同逆向走幅分開，放入同一張地圖。","finding":"兩邊都行得遠，可以只係波幅變大。地圖沿用早期事件定義，亦繼承起點問題。","note":"first"},{"id":"R5","date":"2026-11-12","tags":["模型"],"state":"可參考","title":"時段路徑加上訂單流標記","change":"參考 SessionPath，按時段同價位比較有、冇訊號嘅路徑。","finding":"描述用途可以保留。事後先揀出嘅候選未經事先約定嘅驗證。","note":"sessionpath"},{"id":"R6","date":"2026-11-12","tags":["邏輯"],"state":"證據不足","title":"突破常見範圍時，成交有冇提示？","change":"先定義第一次突破，再按當刻嘅成交狀態分組。","finding":"試過嘅組合未達標，部份組別太細，保留「未能驗證」嘅判斷。","note":"screen"},{"id":"R7","date":"2026-11-12","tags":["邏輯"],"state":"證據不足","title":"一個價位加上成交訊號會唔會更好？","change":"將常用價位同距離相近嘅對照位比較，再加入訂單流條件。","finding":"初段有一項突出，換時期後方向反轉。確認樣本少，未見穩定改善。","note":"screen"},{"id":"R8","date":"2026-11-12","tags":["模型"],"state":"暫擱","title":"今日仲有幾多空間？","change":"先用已知價格資料估算剩餘波幅，再加入成交特徵，量度誤差變化。","finding":"喺呢個預測問題同呢批資料，加入成交量未見改善。","note":"screen"},{"id":"R9","date":"2026-11-12","tags":["邏輯"],"state":"暫擱","title":"成交密集嘅價位有冇特別？","change":"令隨機對照位同觀察位離現價一樣遠，再比較到價同反應。","finding":"未見明顯優勢。保留配對方法，防止把「本身較近」誤當「比較準」。","note":"screen"},{"id":"R10","date":"2026-11-12","tags":["驗證"],"state":"暫擱","title":"其他市場嘅研究搬到 NQ 得唔得？","change":"翻查收市前後成交失衡、隔夜走勢同尾段動量嘅既有說法。","finding":"NQ 呢段資料未能重現原來結論。部分舊程式未齊，只按當時報告記錄。","note":"screen"},{"id":"R11","date":"2026-11-12","tags":["數據"],"state":"證據不足","title":"日曆同議息日可以解釋走勢嗎？","change":"分開日線成交狀態、特殊日期同普通交易日。","finding":"特殊日子本身就少，再分時期後更難判斷。未將少數觀察變成通則。","note":"screen"},{"id":"R12","date":"2026-11-12","tags":["邏輯"],"state":"證據不足","title":"離開日內常見區間後會延續嗎？","change":"重現 Noise Area 日內動量研究，先搜尋，再換時期核對。","finding":"早期兩段有表現，後續盲測未確認。呢個舊候選亦曾經叫 P1，與後來嘅重疊區試驗分開。","note":"blind"},{"id":"R13","date":"2026-11-12","tags":["模型"],"state":"證據不足","title":"均值回歸同趨勢指標點比較？","change":"分開看 VWAP、短期 RSI 等規則，同時區分期貨同 ETF。","finding":"其中一項有後續正面結果，但屬於 QQQ，而且樣本少，唔可以移植成 NQ 結論。","note":"blind"},{"id":"R14","date":"2026-11-12","tags":["邏輯"],"state":"暫擱","title":"成交能否過濾日內動量訊號？","change":"沿用 R12 嘅候選，檢查已有成交條件能否分開好壞案例。","finding":"呢種時間粒度未見幫助。未驗證更短時間內嘅細節。","note":"screen"},{"id":"R15","date":"2026-11-12","tags":["模型"],"state":"證據不足","title":"收市位置對翌日有冇提示？","change":"使用日內高低範圍內嘅收市位置研究均值回歸，分時期比較。","finding":"部分時期方向相近，但可用案例不足。","note":"blind"},{"id":"R16","date":"2026-11-12","tags":["驗證"],"state":"暫擱","title":"尾市動量可唔可以重現？","change":"對照既有尾市研究同 NQ 當時嘅結果報告。","finding":"報告未見穩定效果，亦未齊備重跑所需嘅原始程式。","note":"screen"},{"id":"R17","date":"2026-11-12","tags":["模型"],"state":"已修訂","title":"訂單流訊號會唔會只係反映快市？","change":"原有比較再加入更短時間嘅近期波幅，重新看候選結果。","finding":"原先幾個突出效果收窄至不再成立。往後每次都寫清楚「同乜比」。","note":"baseline"},{"id":"R18","date":"2026-11-12","tags":["模型"],"state":"可參考","title":"將觀察延伸到整個交易日","change":"將亞洲、倫敦、紐約分開，比較高成交活動之後嘅走幅。","finding":"紐約時段部分訊號後，實際走幅低過相似波幅下嘅模型預期。此結果未提供買賣方向。","note":"x4"},{"id":"R19","date":"2026-11-12","tags":["模型"],"state":"可參考","title":"上一個時段可以解釋下一段幾多？","change":"按前段所在位置同波幅，整理後一段嘅條件機率。","finding":"位置同波幅有描述價值。未見穩定嘅方向預測。","note":"baseline"},{"id":"R20","date":"2026-11-12","tags":["數據"],"state":"可參考","title":"掛單簿有幾厚，會唔會影響走幅？","change":"從逐層掛單比較流動性、委託失衡、集中掛單同後續價格。","finding":"較薄嘅掛單簿同較大走幅有關。不同方向嘅門檻未完全對稱，保留限制。","note":"baseline"},{"id":"R21","date":"2026-11-13","tags":["驗證"],"state":"可參考","title":"換一個比較方法，結果仲喺唔喺度？","change":"改用唔同價格模型同配對方法，檢查極端日子、時段同相鄰定義。","finding":"部分波幅現象保留。用同一時期做比較，仍需用較早資料訓練後再驗。","note":"x4"},{"id":"R22","date":"2026-11-13","tags":["模型"],"state":"可參考","title":"參考位真係特別容易到？","change":"將開市區間延伸位同相同距離嘅普通位置比較。","finding":"到達率表可以做背景。單睇命中次數不足以證明價位本身有吸引力。","note":"tools"},{"id":"R23","date":"2026-11-13","tags":["驗證"],"state":"已修訂","title":"舊假設改問價格路徑，答案會變嗎？","change":"將擱置過嘅日線、價位同訊號改用走幅、回訪同到價次序再比較。","finding":"發現一個時間錯位，修正後撤回相關候選。部分餘下結果亦未通過後續盲測。","note":"clock"},{"id":"R24","date":"2026-11-13","tags":["驗證"],"state":"待複核","title":"開市區間配合訂單流有冇改善？","change":"加入已有條件同候選訊號，以不同對照重新比較。","finding":"原定測試未確認新增效果。舊檢定可能偏保守，未足以排除細效應。","note":"blind"},{"id":"R25","date":"2026-11-14","tags":["數據"],"state":"未執行","title":"當時已收到嘅 GEX 可以改善預測嗎？","change":"預留研究編號，後來補列日頻、延遲資料同時間戳嘅核對工作。","finding":"只係研究構思。資料屬於邊一日、幾時先收到、對應邊個標的都要分開。","note":"gex-plan"},{"id":"R26","date":"2026-11-14","tags":["邏輯"],"state":"待複核","title":"價格返到舊區域會唔會有反應？","change":"拆開觸區前後、區域類型同相同距離嘅參考位置。","finding":"較大走幅可以由觸區時已經較活躍解釋。未能將所有畫區方法一概否定。","note":"zones"},{"id":"R27","date":"2026-11-14","tags":["邏輯"],"state":"待複核","title":"程式標示嘅吸收，係咪圖上嗰一次？","change":"原先用觸區後固定時刻研究入場確認、止蝕同到價先後。後來逐秒對照，追查大單位置。","finding":"舊條件可以計入較早、較遠嘅大單。現有結果只適用於舊寫法，真正關注嘅盤面仍待核對。","note":"absorption"},{"id":"R28","date":"2026-11-14","tags":["邏輯"],"state":"證據不足","title":"掃穿再收返，同等回測有咩分別？","change":"比較掃過高低位、回調吸收同局部結構變化後嘅路徑。","finding":"原本限制咗時段同觸及次數，結果只覆蓋部分做法。","note":"zones"},{"id":"R29","date":"2026-11-16","tags":["持倉"],"state":"暫擱","title":"固定盈虧距離，效果仲喺唔喺度？","change":"將止蝕同目標距離定好，再按市況比較候選。","finding":"確認期未見候選符合原定要求，另選嘅弱候選亦未獲盲測支持。","note":"regime"},{"id":"R30","date":"2026-11-16","tags":["驗證"],"state":"已修訂","title":"舊訊號分市況後，仲有冇方向資訊？","change":"將舊訊號按市況重測，並將事件起點移到當時真正可以知道訊號嘅一刻。","finding":"修正後未確認新方向優勢。幾百個通過篩選嘅組合多數講波幅或回訪，亦會互相重疊。","note":"clock"},{"id":"MAP","date":"2026-11-13","tags":["模型"],"state":"可參考","title":"機率地圖","change":"整理多個距離、時限、上落方向同比較基準，問某個價位曾經到過未。","finding":"部分常見分鐘嘅機率有跨時期檢查。套用到特定事件或個人入場，需要分開驗。","note":"x4"},{"id":"P1","date":"2026-11-16","tags":["持倉"],"state":"已修訂","title":"重疊區域試驗","change":"比較真區、隨機區同隨機時刻。先拆清楚每一組入場用邊一口價，再計高低位。","finding":"隨機時刻組曾計入入場前嘅低位，核算後對最終分類影響細。此處 P1 指重疊區試驗。","note":"p1"}],"cats":["邏輯","模型","數據","驗證","持倉","工具","紀錄"]}</script>
+<script>'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), db=JSON.parse($('#index').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons={
+ book:'M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20',
+ arrow:'M4 12H20M13 5L20 12L13 19',left:'M20 12H4M11 5L4 12L11 19',down:'M12 4V20M5 13L12 20L19 13',
+ right:'M9 5L16 12L9 19',x:'M6 6L18 18M18 6L6 18',link:'M9 15L15 9M14 5L16 3A4 4 0 0 1 22 9L17 14M10 19L8 21A4 4 0 0 1 2 15L7 10',
+ search:'M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L22 22',
+ '全部':'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
+ '數據':'M4 6C4 1 20 1 20 6S4 11 4 6V18C4 23 20 23 20 18V6M4 12C4 17 20 17 20 12',
+ '驗證':'M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6ZM8 12L11 15L16 9',
+ '模型':'M2 18L8 7L15 15L22 4M2 22H22',
+ '紀錄':'M5 3H20V21H5ZM9 3V21M12 8H17M12 12H17',
+ '工具':'M14 8L10 4L4 10L8 14M10 10L18 18M14 20L20 14M3 21L6 20L20 6L18 4L4 18Z',
+ '邏輯':'M6 9V15M6 12H15Q18 12 18 9V7M6 8A3 3 0 1 0 6 2A3 3 0 1 0 6 8M6 15A3 3 0 1 0 6 21A3 3 0 1 0 6 15M18 8A3 3 0 1 0 18 2A3 3 0 1 0 18 8',
+ '持倉':'M6 3V8M6 14V21M3 8H9V14H3ZM17 3V11M17 18V21M14 11H20V18H14Z',
+};
+const icon=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>';
+$$('[data-ico]').forEach(n=>n.innerHTML=icon(n.dataset.ico));
+const accents={'數據':['176956','e0f4ec'],'模型':['2756a2','e8f0ff'],'持倉':['96501f','fff0de'],'工具':['5744a2','eeeafd'],'驗證':['126576','def2f6'],'紀錄':['4d6076','edf1f5'],'邏輯':['9a3e52','fcebef']};
+const theme=k=>accents[k]?'--tag:#'+accents[k][0]+';--bg:#'+accents[k][1]:'';
+const paths={
+ stop:['M96 111L105 99 111 109 118 94 124 103 131 102 135 129 144 137 149 127 156 144 165 136 171 150 179 151 185 142 192 160 201 174','M201 174L206 184 215 162 222 170 232 150 237 151 244 129 251 134 265 112 271 119 281 106 285 93 291 95 301 71 305 82 319 54 328 66 336 53 345 56 358 27 367 15 374 31 379 25 388 40 395 35 405 50 411 45',201,174,'#ffb78d','先被掃走，後來到目標嗰段已經冇持倉。'],
+ goal:['M96 111L105 118 111 113 119 120 129 93 136 100 147 80 154 87 161 65 170 76 182 54 190 52 195 64 203 40 212 46 223 27','M223 27L231 15 237 32 244 26 250 45 260 52 265 47 276 83 281 73 296 118 306 109 311 127 318 122 325 147 333 145 343 174 354 184 360 162 367 167 374 128 382 134 391 86 396 100 404 57 411 45',223,27,'#84efd3','目標先到，平倉之後嘅回落唔影響結果。']
+};
+function graph(key){
+ const [line,tail,x,y,hue,desc]=paths[key];
+ const main=$('#line');
+ main.setAttribute('d',line);main.setAttribute('stroke',hue);main.classList.remove('stroke');
+ void main.getBoundingClientRect();main.classList.add('stroke');
+ $('#ghost').setAttribute('d',tail);$('#area').setAttribute('d',line+'V195H96Z');
+ $('#hit').setAttribute('transform','translate('+x+' '+y+')');$('#hit').setAttribute('fill',hue);
+ $('.diagram').style.setProperty('--case',hue);$('#chartNote').textContent=desc;$('#chartDesc').textContent=desc;
+ $$('[data-path]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.path===key)));
+}
+$$('[data-path]').forEach(b=>b.onclick=()=>graph(b.dataset.path));graph('stop');
+const guide=[
+ ['我想問，沿途發生過乜？','當價格最後到咗目標，我張單可能一早已被掃走。要回答持倉問題，就要知道中途先掂邊個位。','兩段價格都到過高位同低位。淨係睇最高同最低，分唔到兩段路徑。研究入面亦要保留期限內兩邊都未到嘅情況。','manual','paths'],
+ ['做過幾多，點解仲未有答案？','由成交、大單同開市區間，一直試到機率地圖、持倉同不同市況。研究索引可以逐項追查。','同一個問題換時段、距離、數據切法，可以變成好多項測試。部分波幅現象值得保留，但未有足夠證據確認穩定嘅 NQ 方向優勢。','regime','scale'],
+ ['同邊個比，會改變答案','大單出現嘅時候，市場好多時本身已經好活躍。我試過用兩個角度，重看同一批事件。','「比一般時段行得遠」同「比相似快市預期行得近」可以同時成立。呢個問題只問向任何一邊行幾遠，並冇預測邊一邊先到。','x4','baseline'],
+ ['最有用嘅發現，有時係撤回結論','一次重測用咗觸區後先見到嘅資料，卻由觸區嗰一秒開始計成績。起點早咗，程式就好似預知未來。','校正時間後，該組方向結果全部消失。之後再翻查吸收標記，亦發現程式可以將觸區前好耐嘅大單計入去。兩個問題要各自處理。','clock','clock'],
+ ['而家做到邊？','已經有歷史資料、價格基準、初步機率地圖同一批重算結果。尚欠一個能夠按真實決策次序驗收嘅回放。','下一個構思係遮住後市，先標低當刻見到嘅盤面，再揭開價格路徑。要分開檢查概念有冇寫錯、機率準唔準，以及對人手決定有冇幫助。','prototype','next']
+];
+function figure(key){
+ const grid=(...a)=>'<div class="factgrid">'+a.map(([n,c])=>'<span><strong>'+n+'</strong>'+c+'</span>').join('')+'</div>';
+ const flow=(...a)=>'<div class="flow">'+a.map(([n,c])=>'<span><b>'+n+'</b>'+c+'</span>').join('')+'</div>';
+ const panel=(heading,items)=>'<figure class="guideStage"><h3 class="miniTitle">'+heading+'</h3>'+items.map(([a,b])=>'<div class="sample"><b>'+a+'</b><span>'+b+'</span></div>').join('')+'</figure>';
+ switch(key){
+ case 'paths':case 'manual':case 'break-even':return '<figure class="guideStage"><svg viewBox="0 0 520 175" aria-label="虛構路徑，一條先觸及目標，另一條先碰止蝕" role="img"><path d="M8 30H443 M8 88H443 M8 146H443" stroke="#82a2cb" stroke-dasharray="5 4"/><g font-size="18" fill="#daeeff"><text x="459" y="36">目標</text><text x="459" y="94">入場</text><text x="459" y="152">止蝕</text></g><g fill="none" stroke-linejoin="round" stroke-width="4"><path stroke="#7ae3cc" d="M8 88L40 73 60 95 91 56 120 68 148 30"/><path stroke="#ffb284" d="M8 88L40 125 60 115 91 138 120 121 148 146"/><g stroke-dasharray="7 6" opacity=".7" stroke-width="2"><path stroke="#7ae3cc" d="M148 30L187 13 245 80 286 73 354 163 397 108 443 92"/><path stroke="#ffb284" d="M148 146L187 163 245 96 286 103 354 13 397 68 443 92"/></g></g><circle cx="148" cy="30" r="7" fill="#7ae3cc"/><circle cx="148" cy="146" r="7" fill="#ffb284"/></svg><figcaption>路徑示意。實線到第一次觸及為止，虛線係之後嘅價格。</figcaption></figure>';
+ case 'scale':case 'regime':return grid(['30','有編號嘅研究題目，含草稿'],['≥ 67,501','累計登記嘅搜尋期測試'],['37,303','其中 R30 測試數'],['702','R30 通過篩選嘅組合，彼此有重疊']);
+ case 'baseline':case 'x4':return panel('同一批大單後嘅到價率',[['一般時段','大單後嘅到價率較高 ↑'],['相似波幅','大單後嘅到價率低過模型預期 ↓']]);
+ case 'clock':return grid(['92','修正前通過方向篩選嘅組合'],['0','修正後同一組研究嘅結果']);
+ case 'next':case 'prototype':return flow(['01','遮住後市'],['02','記低判斷'],['03','揭開走勢']);
+ case 'alignment':return grid(['183','只喺機率地圖出現'],['27','只喺早期版本出現'],['210','兩邊各自獨有嘅總數'],['156','兩張表總筆數嘅差距']);
+ case 'absorption':return flow(['−117 s','區外大單'],['0 s','首次觸區'],['＋60 s','檢查反應']);
+ case 'breach':return panel('同一個終點，兩條路徑',[['第一段','觸及 → 一直守住 → 收喺區內'],['第二段','觸及 → 中途穿過 → 收返區內']]);
+ case 'p1':return flow(['01','同秒較低價'],['02','收價入場'],['03','開始計結果']);
+ case 'protection':return panel('預測誤差同基準比較',[['全部條件','誤差減少'],['移除方向欄','改善消失'],['只加方向欄','已經足以重現改善']]);
+ default:return '';
+ }
+}
+const journal=$('#items'),dialog=$('#reader'),paper=$('#paper'),query=$('#search'),month=$('#month'),sort=$('#sort');
+const notes=new Map(db.notes.map(n=>[n.id,n])),rounds=new Map(db.rounds.map(n=>[n.id,n]));
+const versions=[];
+const sources={log:db.notes,rounds:db.rounds,history:versions};
+const labels={log:'研究日誌',rounds:'研究索引',history:'版本紀錄'};
+const prefix='fieldnotes.'+(versions.length?'local':'read')+'.';
+const recall=k=>{try{return localStorage.getItem(prefix+k)}catch{return null}};
+const save=(k,v)=>{try{localStorage.setItem(prefix+k,v)}catch{}};
+const plus=(glyph,text)=>'<span>'+icon(glyph)+esc(text)+'</span>';
+const tags=n=>n.tags.map(k=>'<span class="tag" style="'+theme(k)+'">'+esc(k)+'</span>').join('');
+const marker=n=>'<span class="state '+(['待釐清','構思中','未執行','待複核','證據不足'].includes(n.state)?'hold':'')+'">'+esc(n.state)+'</span>';
+const option=(id,text)=>'<option value="'+esc(id)+'">'+esc(text)+'</option>';
+function plusLink(hash,txt){return '<a class="actionLink" href="#'+hash+'">'+esc(txt)+icon('right')+'</a>'}
+let view='',category='全部',status='',mainHash='#log',trail=[],lastOpen='',previousModal='',entryLimit=60;
+function resume(){
+ const last=notes.get(recall('last'));
+ $('#returning').innerHTML=last?'<div class="capture">'+icon('book')+'<b>上次讀到</b><a href="#note/'+last.id+'">'+esc(last.title)+'</a><button type="button" title="清除閱讀位置" aria-label="清除閱讀位置">'+icon('x')+'</button></div>':'';
+ if(last)$('#returning button').onclick=()=>{save('last','');resume()};
+}
+function nowPage(){
+ const seen=recall('checkpoint');
+ const unread=seen&&notes.has(seen)?db.notes.slice(0,db.notes.findIndex(n=>n.id===seen)):[];
+ const link=id=>plusLink('note/'+id,notes.get(id).title);
+ const marked=seen===db.notes[0].id;
+ return '<div class="readno">進度摘要　/　'+db.notes[0].date+'</div><h1 id="articleTitle">上次做到邊？</h1>'+
+ '<p class="stand">我想知道自己揀好方向之後，價格會點行。現時有可以複核嘅波幅研究，未有經實盤驗證嘅入場工具。</p>'+
+ (unread.length?'<h2>上次記低進度後有 '+unread.length+' 篇更新</h2>'+unread.map(n=>link(n.id)).join(''):'')+
+ '<div class="summary"><h2>最新一篇</h2><p>'+esc(db.notes[0].lead)+'</p>'+link(db.notes[0].id)+'</div>'+
+ '<h2>已核對</h2><p>重算大單後嘅到價機率，換一段資料訓練後差異仍在。再查移保本嘅樣本，原來有啲路徑喺到達指定浮盈前已經止蝕。</p>'+link('x4')+link('break-even')+
+ '<h2>仲未釐清</h2><p>「被吸收」嘅舊標記可以包含觸區以前、喺區外發生嘅成交。要先對返實際盤面。延遲 GEX 亦未有測試結果。</p>'+link('absorption')+link('gex-plan')+
+ '<h2>下次由呢度接手</h2><p>先揀一個實際例子，遮住後市再判斷。寫低喺邊一刻有足夠資料作決定，之後先驗機率。</p>'+link('prototype')+
+ '<button class="older" id="checkpoint">'+(marked?'已記低今次進度 ✓':'記低今次進度')+'</button><p class="device">只保存在呢個瀏覽器。下次有新文章，呢度會列出更新。</p>';
+}
+function configure(next,params){
+ view=next;const rows=sources[view];
+ const cats=['全部',...db.cats.filter(t=>rows.some(d=>d.tags.includes(t)))];
+ $('#cats').innerHTML=cats.map(k=>'<button class="cat" style="'+theme(k)+'" data-cat="'+k+'">'+plus(k,k)+'<b>'+(k==='全部'?rows.length:rows.filter(r=>r.tags.includes(k)).length)+'</b></button>').join('');
+ $$('.cat').forEach(c=>c.onclick=()=>{category=c.dataset.cat;sync();c.scrollIntoView({block:'nearest',inline:'nearest'})});
+ $('#listtitle').textContent=labels[view];
+ $('#hero').hidden=view!=='log';$('#returning').hidden=view!=='log';
+ $$('.site nav a').forEach(a=>{a.classList.toggle('active',a.dataset.view===view);a.setAttribute('aria-current',a.dataset.view===view?'page':'false')});
+ const months=[...new Set(rows.map(d=>d.date.slice(0,7)))].sort().reverse();
+ month.innerHTML=option('','所有月份')+months.map(s=>option(s,s.slice(0,4)+' 年 '+Number(s.slice(5))+' 月')).join('');
+ const selectors=(view==='history'?db.versions.map(d=>d.name):[...new Set(rows.map(n=>n.state))]);
+ const filterLabel=view==='history'?'項目':'狀態';
+ $('#subfilter').innerHTML='<h2>按'+filterLabel+'查閱</h2><select id="status" aria-label="篩選'+filterLabel+'">'+option('','所有'+filterLabel)+selectors.map(n=>option(n,n)).join('')+'</select>';
+ sort.innerHTML=(view==='rounds'?option('id','按編號'):'')+option('desc','新至舊')+option('asc','舊至新');
+ $('#extra').innerHTML=view==='history'?'<h2>私人索引</h2><p>時間按香港時區排列，分類按提交標題推斷。連結打開原版本，需要對應權限。</p>':'<h2>讀數字之前</h2><p>每一項測試可以只係換咗時段、距離或做法。研究數量唔等於獨立策略數目。</p>'+plusLink('note/baseline','了解比較基準');
+ status=selectors.includes(params.get('s'))?params.get('s'):'';
+ $('#status').value=status;$('#status').onchange=e=>{status=e.target.value;sync()};
+ query.value=(params.get('q')||'').slice(0,100);
+ query.placeholder=view==='history'?'搜尋提交、版本、項目…':'搜尋主題、輪次…';
+ category=cats.includes(params.get('c'))?params.get('c'):'全部';
+ month.value=months.includes(params.get('m'))?params.get('m'):'';
+ if([...sort.options].some(o=>o.value===params.get('o')))sort.value=params.get('o');
+ entryLimit=60;draw();
+}
+const normal=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,' ');
+const keywords={'吸收':'absorption','訂單流':'order flow orderflow of 订单流','保本':'move be breakeven break even','波幅':'volatility 波动率','到價':'到价','驗證':'验证','盲測':'盲测','大單':'big trade 大单','確認':'确认','開市區間':'ib ivb','機率':'概率','期權':'options 期权','止蝕':'stop loss 止损 止損','成交':'tick','價格':'价格','回放':'replay','課程':'fabio prop','方向':'direction','模型':'model','延遲':'延迟'};
+function draw(){
+ const search=normal(query.value).trim().split(/\s+/);
+ $$('.cat').forEach(b=>b.setAttribute('aria-pressed',String(category===b.dataset.cat)));
+ const rows=sources[view].filter(r=>{
+  if(category!=='全部'&&!r.tags.includes(category))return false;
+  if(status&&status!==(r.state||r.name))return false;
+  if(!r.date.startsWith(month.value))return false;
+  const alias=r.rounds?r.rounds.map(k=>rounds.get(k)?.title):r.note?notes.get(r.note)?.title:'';
+  const raw=normal(Object.values(r).concat(alias).join(' '));
+  const text=raw+' '+Object.entries(keywords).filter(([k])=>raw.includes(k)).map(v=>v[1]).join(' ');
+  return search.every(w=>/^r\d+$/.test(w)?(r.rounds?r.rounds.includes(w.toUpperCase()):r.id?r.id.toLowerCase()===w:new RegExp('\\b'+w+'\\b','i').test(text)):text.includes(w))
+ });
+ if(sort.value!=='id')rows.sort((a,b)=>(sort.value==='desc'?-1:1)*a.date.localeCompare(b.date));
+ $('#total').textContent=rows.length;
+ const filters=[query.value.trim()?'「'+query.value.trim()+'」':'',category!=='全部'?category:'',month.value,status].filter(Boolean);
+ $('#current').innerHTML=filters.length?'<div class="bar"><span>'+esc(filters.join(' · '))+'</span><button class="reset">清除篩選</button></div>':view==='rounds'?'<p class="indexDesc">R1–R30 依研究編號排列，另收 MAP 同 P1。日期按首次整理或結果版本，判斷會反映後續覆核。</p>':'';
+ if(!rows.length){journal.innerHTML='<div class="empty"><h3>搵唔到符合條件嘅紀錄</h3><p>試吓縮短關鍵字，或者移除一項篩選。</p><button class="reset">顯示全部</button></div>';return}
+ if(view==='log'){
+  const groups=new Map();
+  for(const r of rows){if(!groups.has(r.date))groups.set(r.date,[]);groups.get(r.date).push(r)}
+  journal.innerHTML=Array.from(groups,([day,list])=>'<section class="day"><div class="daytitle"><time datetime="'+day+'"><strong>'+day.slice(5).replace('-',' / ')+'</strong><small>'+day.slice(0,4)+'</small></time></div><div>'+list.map(r=>'<a class="entry" href="#note/'+r.id+'"><div class="meta">'+tags(r)+marker(r)+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.lead)+'</p><span class="openArrow">'+icon('arrow')+'</span></a>').join('')+'</div></section>').join('');
+ }else if(view==='rounds'){
+  journal.innerHTML=rows.map(r=>'<a class="rrow" href="#round/'+r.id+'"><span class="rid">'+r.id+'</span><div><div class="meta">'+tags(r)+marker(r)+'<time>'+esc(r.date)+'</time></div><h3>'+esc(r.title)+'</h3><p>'+esc(r.finding)+'</p></div><span class="openArrow">'+icon('arrow')+'</span></a>').join('');
+ }else{
+  throw Error("Unknown view");
+
+ }
+}
+function sync(){
+ entryLimit=60;
+ const p=new URLSearchParams();
+ if(query.value.trim())p.set('q',query.value.trim());
+ if(category!=='全部')p.set('c',category);
+ if(month.value)p.set('m',month.value);
+ if(status)p.set('s',status);
+ if(sort.selectedIndex>0)p.set('o',sort.value);
+ mainHash='#'+view+(p.toString()?'?'+p:'');
+ history.replaceState(history.state,'',mainHash);draw();
+}
+month.onchange=sort.onchange=query.oninput=sync;
+function refs(){return ""}
+function article(r,isNote){
+ const links=isNote?r.rounds.map(k=>'<a href="#round/'+k+'">'+k+' · '+esc(rounds.get(k).title)+'</a>').join(''):'<a href="#note/'+r.note+'">'+esc(notes.get(r.note).title)+' →</a>';
+ const feed=isNote?db.notes:db.rounds,idx=feed.indexOf(r),route=isNote?'#note/':'#round/';
+ const adjacent=(item,name)=>item?'<a href="'+route+item.id+'" title="'+esc(item.title)+'">'+name+'</a>':'';
+ return '<div class="meta"><time class="when">'+esc(r.date)+'</time>'+tags(r)+marker(r)+'</div><h1 id="articleTitle">'+(isNote?'':r.id+'　')+esc(r.title)+'</h1>'+
+ (isNote?'<p class="stand">'+esc(r.lead)+'</p>'+figure(r.id):'')+
+ '<h2>'+(isNote?'今次做咗乜':'研究方法')+'</h2><p>'+esc(r.change)+'</p><h2>發現同限制</h2><p>'+esc(r.finding)+'</p>'+
+ (isNote?'<div class="summary"><h2>下一步</h2><p>'+esc(r.next)+'</p></div>':'')+refs(r)+
+ (links?'<h2>'+(isNote?'相關研究':'相關日誌')+'</h2><div class="rel">'+links+'</div>':'')+
+ '<div class="footNav">'+adjacent(feed[idx-1],icon('left')+(isNote?'上一篇':'上一項'))+adjacent(feed[idx+1],(isNote?'下一篇':'下一項')+icon('arrow'))+'</div>';
+}
+function guidePage(page){
+ const [heading,lead,text,slug,art]=guide[page-1];
+ return '<div class="readno">3 分鐘導讀　/　0'+page+'　共 '+guide.length+' 頁</div><div class="meter">'+guide.map((g,i)=>'<a href="#guide/'+(i+1)+'" aria-label="第 '+(i+1)+' 頁" class="'+(i<page?'on':'')+'"><span></span></a>').join('')+'</div><h1 id="articleTitle">'+heading+'</h1><p class="stand">'+lead+'</p>'+figure(art)+'<p>'+text+'</p>'+plusLink('note/'+slug,notes.get(slug).title)+
+ '<div class="footNav">'+(page>1?'<a href="#guide/'+(page-1)+'">'+icon('left')+' 上一頁</a>':'')+(page<guide.length?'<a href="#guide/'+(page+1)+'">下一頁 '+icon('arrow')+'</a>':'<a href="#rounds">睇研究索引 '+icon('arrow')+'</a>')+'</div>';
+}
+function go(hash,replace=false){
+ if(hash===location.hash){if(hash==='#home'||hash==='#log')route();return}
+ if(replace)history.replaceState({},'',hash);else history.pushState({},'',hash);
+ route();
+}
+function route(){
+ const hash=location.hash||'#home', [slug,params]=hash.slice(1).split('?'), [type,id]=slug.split('/');
+ const item=type==='note'?notes.get(id):type==='round'?rounds.get(id):null;
+ const page=type==='guide'&&/^[1-5]$/.test(id)?Number(id):0;
+ const baseTitle='NQ 研究手記'+(versions.length?' · 私人版':'');
+ if(item||page||type==='now'){
+  if(!view){configure(type==='round'?'rounds':'log',new URLSearchParams());mainHash='#'+view}
+  if(!dialog.open){lastOpen=document.activeElement;trail=[]}
+  if(previousModal&&previousModal!==hash){
+   if(trail.at(-1)===hash)trail.pop();
+   else if(!previousModal.startsWith('#guide/')||!page)trail.push(previousModal);
+  }
+  previousModal=hash;
+  if(type==='note'){save('last',id);resume()}
+  paper.innerHTML=type==='now'?nowPage():page?guidePage(page):article(item,type==='note');
+  if($('#checkpoint'))$('#checkpoint').onclick=()=>{
+   save('checkpoint',db.notes[0].id);
+   $('#checkpoint').textContent=recall('checkpoint')===db.notes[0].id?'已記低今次進度 ✓':'瀏覽器未允許儲存，請加書籤';
+  };
+  $('#backLabel').textContent=trail.length?'返回上一頁':labels[view];
+  $('#copy span:last-child').textContent=versions.length?'複製公開連結':'複製連結';
+  if(!dialog.open)dialog.showModal();
+  paper.focus({preventScroll:true});paper.scrollTop=0;
+  document.title=$('#articleTitle').textContent+' · '+baseTitle;
+  return;
+ }
+ const wasOpen=dialog.open;
+ if(wasOpen){dialog.close();if(lastOpen?.isConnected)lastOpen.focus({preventScroll:true})}
+ previousModal='';trail=[];
+ const key=type==='reading'?'log':type;
+ const target=['rounds','log'].includes(key)||key==='history'&&versions.length?key:'log';
+ const returning=wasOpen&&hash===mainHash;
+ if(!returning){
+  mainHash=hash;
+  configure(target,new URLSearchParams(params||''));
+  if(key==='log')$('#reading').scrollIntoView();
+  else window.scrollTo(0,0);
+ }
+ document.title=(target==='log'?'':labels[target]+' · ')+baseTitle;
+}
+function closeModal(){if(dialog.open)go(mainHash,true)}
+$('#back').onclick=()=>trail.length?go(trail.at(-1),true):closeModal();
+$('#close').onclick=closeModal;
+dialog.addEventListener('cancel',e=>{e.preventDefault();closeModal()});
+dialog.onclick=e=>{if(e.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)closeModal()};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+  e.preventDefault();const hash=a.getAttribute('href');
+  if(hash===location.hash&&hash!=='#home'&&hash!=='#log')route();else go(hash);
+  if(hash==='#reading')$('#reading').focus();
+ }
+ if(e.target.closest('.reset')){category='全部';query.value=month.value=status=$('#status').value='';sync()}
+});
+let tip;
+$('#copy').onclick=async()=>{
+ const link='https://jowilksasella.github.io/nq-journal/'+location.hash.split('?')[0].split('/').slice(0,2).join('/');
+ const button=$('#copy span:last-child');
+ try{await navigator.clipboard.writeText(link);button.textContent='已複製';clearTimeout(tip);tip=setTimeout(()=>{button.textContent=versions.length?'複製公開連結':'複製連結'},1800)}
+ catch{window.prompt('複製公開文章網址',link)}
+};
+document.addEventListener('keydown',e=>{
+ if(dialog.open&&location.hash.startsWith('#guide/')){
+  const n=Number(location.hash.split('/')[1]);
+  if(e.key==='ArrowRight'&&n<guide.length)go('#guide/'+(n+1));
+  if(e.key==='ArrowLeft'&&n>1)go('#guide/'+(n-1));
+ }
+ if(e.key==='/'&&!dialog.open&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&e.target!==query){e.preventDefault();query.focus()}
+});
+addEventListener('hashchange',route);
+$('#stamp').textContent='更新至 '+db.notes[0].date;
+resume();route();</script>
+</body>
+</html>
